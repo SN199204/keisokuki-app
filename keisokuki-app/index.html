@@ -131,24 +131,73 @@
       margin: 0 auto;
     }
 
-    .item-card {
+    .borrow-card {
       border: 1px solid #ddd;
       border-radius: 10px;
-      padding: 12px;
       background: #fff;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      overflow: hidden;
     }
 
-    .item-title {
-      font-size: 18px;
+    .borrow-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 12px;
+    }
+
+    .borrow-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .borrow-summary-main {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .borrow-name {
+      font-size: 16px;
       font-weight: 700;
-      margin-bottom: 6px;
     }
 
-    .item-line {
+    .borrow-capacity {
+      font-size: 14px;
+      color: #555;
+      white-space: nowrap;
+    }
+
+    .borrow-summary-sub {
+      margin-top: 4px;
       font-size: 14px;
       color: #333;
-      margin: 2px 0;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .borrow-detail {
+      border-top: 1px solid #eee;
+      padding: 10px 12px 12px;
+      background: #fafafa;
+    }
+
+    .borrow-detail-line {
+      font-size: 14px;
+      color: #333;
+      margin: 3px 0;
+    }
+
+    .borrow-detail-label {
+      color: #666;
+      display: inline-block;
+      min-width: 76px;
+    }
+
+    .borrow-open-hint {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
     }
 
     .empty {
@@ -485,20 +534,54 @@
       }
 
       items.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'item-card';
+        const card = document.createElement('details');
+        card.className = 'borrow-card';
 
         card.innerHTML = `
-          <div class="item-title">${escapeHtml(item.name || '')}</div>
-          <div class="item-line">ID：${escapeHtml(item.equipmentId || '')}</div>
-          <div class="item-line">測定能力：${escapeHtml(item.capacity || '')}</div>
-          <div class="item-line">型式：${escapeHtml(item.model || '')}</div>
-          <div class="item-line">シリアル：${escapeHtml(item.serial || '')}</div>
-          <div class="item-line">保管場所：${escapeHtml(item.storageLocation || '')}</div>
-          <div class="item-line">校正期限：${escapeHtml(item.calibrationDue || '')}</div>
-          <div class="item-line">使用者：${escapeHtml(item.currentUser || '')}</div>
-          <div class="item-line">持出先：${escapeHtml(item.destination || '')}</div>
-          <div class="item-line">貸出日時：${escapeHtml(item.borrowedAt || '')}</div>
+          <summary>
+            <div class="borrow-summary-main">
+              <span class="borrow-name">${escapeHtml(item.name || '')}</span>
+              <span class="borrow-capacity">${escapeHtml(item.capacity || '')}</span>
+            </div>
+
+            <div class="borrow-summary-sub">
+              <span>持出先：${escapeHtml(item.destination || '')}</span>
+              <span>使用者：${escapeHtml(item.currentUser || '')}</span>
+            </div>
+
+            <div class="borrow-open-hint">タップで詳細表示</div>
+          </summary>
+
+          <div class="borrow-detail">
+            <div class="borrow-detail-line">
+              <span class="borrow-detail-label">ID</span>
+              ${escapeHtml(item.equipmentId || '')}
+            </div>
+            <div class="borrow-detail-line">
+              <span class="borrow-detail-label">型式</span>
+              ${escapeHtml(item.model || '')}
+            </div>
+            <div class="borrow-detail-line">
+              <span class="borrow-detail-label">シリアル</span>
+              ${escapeHtml(item.serial || '')}
+            </div>
+            <div class="borrow-detail-line">
+              <span class="borrow-detail-label">保管場所</span>
+              ${escapeHtml(item.storageLocation || '')}
+            </div>
+            <div class="borrow-detail-line">
+              <span class="borrow-detail-label">校正期限</span>
+              ${escapeHtml(item.calibrationDue || '')}
+            </div>
+            <div class="borrow-detail-line">
+              <span class="borrow-detail-label">貸出日時</span>
+              ${escapeHtml(item.borrowedAt || '')}
+            </div>
+            <div class="borrow-detail-line">
+              <span class="borrow-detail-label">備考</span>
+              ${escapeHtml(item.note || '')}
+            </div>
+          </div>
         `;
 
         container.appendChild(card);
