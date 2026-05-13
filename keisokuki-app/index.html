@@ -541,7 +541,7 @@
           <summary>
             <div class="borrow-summary-main">
               <span class="borrow-name">${escapeHtml(item.name || '')}</span>
-              <span class="borrow-capacity">${escapeHtml(item.capacity || '')}</span>
+              <span class="borrow-capacity">測定能力：${escapeHtml(item.capacity || '未設定')}</span>
             </div>
 
             <div class="borrow-summary-sub">
@@ -556,6 +556,10 @@
             <div class="borrow-detail-line">
               <span class="borrow-detail-label">ID</span>
               ${escapeHtml(item.equipmentId || '')}
+            </div>
+            <div class="borrow-detail-line">
+              <span class="borrow-detail-label">測定能力</span>
+              ${escapeHtml(item.capacity || '未設定')}
             </div>
             <div class="borrow-detail-line">
               <span class="borrow-detail-label">型式</span>
